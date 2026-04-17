@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Irrigation AI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Smart Irrigation AI Demo</p>
+        <h1>Simulate field conditions without waiting for hardware</h1>
+        <p>
+          Enter soil moisture, temperature, and humidity to simulate sensor data,
+          run the irrigation model, and present an AI explanation suitable for your project demo.
+        </p>
+      </div>
+      <div class="status-card">
+        <span class="status-label">System Mode</span>
+        <strong>Software Sensor Simulation</strong>
+        <span id="connectionStatus">Ready for prediction</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Sensor Input</h2>
+          <span class="subtle-text">Software-based sensor simulation for fast demos</span>
+        </div>
+
+        <form id="predictionForm" class="input-form">
+          <label>
+            Soil moisture reading
+            <input id="soilInput" name="soil" type="number" min="0" max="1023" step="1" placeholder="e.g. 638" required>
+          </label>
+
+          <label>
+            Temperature (C)
+            <input id="temperatureInput" name="temperature" type="number" min="-10" max="70" step="0.1" placeholder="e.g. 32.5" required>
+          </label>
+
+          <label>
+            Humidity (%)
+            <input id="humidityInput" name="humidity" type="number" min="0" max="100" step="0.1" placeholder="e.g. 38" required>
+          </label>
+
+          <button type="submit" id="predictButton" class="primary-button">Predict Irrigation</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>AI Decision</h2>
+          <span id="lastUpdated" class="subtle-text">No prediction submitted yet</span>
+        </div>
+
+        <div class="result-highlight" id="predictionLabel">Waiting for input</div>
+
+        <div class="metric-grid">
+          <article class="metric-card confidence">
+            <h3>Confidence</h3>
+            <p id="confidenceValue">--</p>
+          </article>
+          <article class="metric-card risk">
+            <h3>Risk Level</h3>
+            <p id="riskValue">--</p>
+          </article>
+          <article class="metric-card water">
+            <h3>Water Needed</h3>
+            <p id="waterValue">--</p>
+          </article>
+          <article class="metric-card pump">
+            <h3>Pump Status</h3>
+            <p id="pumpStatus">--</p>
+          </article>
+        </div>
+
+        <div class="chatbot-box">
+          <h3>AI Explanation</h3>
+          <p id="chatbotAnalysis">Prediction reasoning will appear here after submission.</p>
+        </div>
+      </section>
+
+      <section class="panel panel-chart">
+        <div class="section-heading">
+          <h2>Prediction History</h2>
+          <span class="subtle-text">Latest submitted scenarios</span>
+        </div>
+        <canvas id="historyChart"></canvas>
+      </section>
+
+      <section class="panel panel-table">
+        <div class="section-heading">
+          <h2>Recent Records</h2>
+          <span class="subtle-text">Stored in the local demo database</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Soil</th>
+                <th>Temp</th>
+                <th>Humidity</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="5" class="empty-state">No prediction history yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
